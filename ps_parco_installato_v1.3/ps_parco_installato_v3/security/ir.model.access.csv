@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ps3_product_user,ps3.product user,model_ps3_product,,1,0,0,0
+access_ps3_product_manager,ps3.product manager,model_ps3_product,base.group_system,1,1,1,1
+access_ps3_product_module_user,ps3.product.module user,model_ps3_product_module,,1,0,0,0
+access_ps3_product_module_manager,ps3.product.module manager,model_ps3_product_module,base.group_system,1,1,1,1
+access_ps3_installation_user,ps3.installation user,model_ps3_installation,,1,1,1,0
+access_ps3_installation_manager,ps3.installation manager,model_ps3_installation,base.group_system,1,1,1,1
+access_ps3_installation_module_user,ps3.installation.module user,model_ps3_installation_module,,1,1,1,0
+access_ps3_installation_module_manager,ps3.installation.module manager,model_ps3_installation_module,base.group_system,1,1,1,1
+access_ps3_gap_analysis_wizard,ps3.gap.analysis.wizard,model_ps3_gap_analysis_wizard,,1,1,1,1

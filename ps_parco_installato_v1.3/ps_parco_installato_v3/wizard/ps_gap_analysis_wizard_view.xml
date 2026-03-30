@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_ps3_gap_analysis_wizard_form" model="ir.ui.view">
+        <field name="name">ps3.gap.analysis.wizard.form</field>
+        <field name="model">ps3.gap.analysis.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Gap Analysis">
+                <sheet>
+                    <div class="alert alert-warning" role="alert">
+                        Identifica i clienti che mancano di un modulo o prodotto specifico.
+                    </div>
+                    <group string="Tipo di Analisi">
+                        <field name="analysis_type" widget="radio"/>
+                    </group>
+                    <group string="Parametri">
+                        <group>
+                            <field name="product_id"
+                                   required="analysis_type in ('missing_module', 'missing_product', 'no_active_modules')"/>
+                            <field name="module_id"
+                                   invisible="analysis_type != 'missing_module'"
+                                   required="analysis_type == 'missing_module'"/>
+                        </group>
+                        <group>
+                            <field name="channel_filter"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_run_analysis" type="object"
+                            string="Esegui Analisi" class="btn-primary"/>
+                    <button string="Annulla" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ps3_gap_analysis_wizard" model="ir.actions.act_window">
+        <field name="name">Gap Analysis</field>
+        <field name="res_model">ps3.gap.analysis.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>
